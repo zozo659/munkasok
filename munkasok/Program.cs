@@ -8,7 +8,7 @@ namespace munkasok
         {
             try
             {
-                string file = File.ReadAllText("butorok.json");
+                string file = File.ReadAllText("butorok.json",System.Text.Encoding.Latin1);
                 Gyoker gy = JsonSerializer.Deserialize<Gyoker>(file);
 
                 foreach (var t in gy.targyak)
@@ -27,6 +27,15 @@ namespace munkasok
                 }
                 Console.WriteLine("Legnagyobb:" + max);
 
+                int osszeg = 0;
+                foreach (var targy in gy.targyak)
+                {
+                    if (targy.keszleten)
+                    {
+                        osszeg += targy.ar;
+                    }
+                }
+                Console.WriteLine("Készleten lévők összára: " + osszeg + " Ft");
 
 
 
