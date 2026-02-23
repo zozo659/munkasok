@@ -15,6 +15,15 @@ namespace munkasok
         public int ar { get; set; }
         public bool keszleten { get; set; }
 
-
+        public override string? ToString()
+        {
+            return $"{nev} {anyag} ({meretek.magassag}x{meretek.szelesseg}x{meretek.melyeg})"
+                + $"Ára {ar} Ft" + 
+                $"{(keszleten?"Készleten van!":"Nem elérhető")}";
+        }
+        public int terfogat()
+        {
+            return meretek.magassag * meretek.szelesseg * meretek.melyeg;
+        }
     }
 }
